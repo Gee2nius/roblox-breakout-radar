@@ -64,7 +64,7 @@ def pct_fn(vals):
 
 
 def game_features(g, drift, ctx):
-    d = [float(v) for v in g["daily_visits"]]
+    d = [float(v) for v in g["daily_visits"]] or [0.0]
     n = len(d)
     first_nz = next((i for i, v in enumerate(d) if v > 0), n)
     hist = d[first_nz:] if first_nz < n else d
